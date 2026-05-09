@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Distribution Point | Humanitarian Aid Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header class="header">
+                <h1>Add New Distribution Point</h1>
+                <p>Register a new humanitarian aid station within the active network.</p>
+            </header>
+
+            <form id="distributionForm">
+                <div class="form-group">
+                    <label for="pointName">Point Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="pointName" placeholder="e.g., Central Station A" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Type</label>
+                    <div class="input-wrapper">
+                        <select id="type" required>
+                            <option value="food">Food</option>
+                            <option value="medical">Medical</option>
+                            <option value="water">Water</option>
+                            <option value="shelter">Shelter</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="area">Area</label>
+                    <div class="input-wrapper with-icon">
+                        <i data-lucide="map-pin"></i>
+                        <select id="area" required>
+                            <option value="rafah">Rafah</option>
+                            <option value="gaza-city">Gaza City</option>
+                            <option value="khan-yunis">Khan Yunis</option>
+                            <option value="deir-al-balah">Deir al-Balah</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="organization">Organization</label>
+                    <div class="input-wrapper">
+                        <select id="organization" required>
+                            <option value="org1">Organization 1</option>
+                            <option value="org2">Organization 2</option>
+                            <option value="org3">Organization 3</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <div class="input-wrapper with-icon">
+                        <i data-lucide="home"></i>
+                        <input type="text" id="address" placeholder="e.g., Main Street, Rafah" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <div class="input-wrapper">
+                        <select id="status" required>
+                            <option value="available">Available</option>
+                            <option value="limited">Limited Supply</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i data-lucide="map-pin"></i>
+                    <span>Add Point</span>
+                </button>
+            </form>
+        </div>
+        <div class="card list-card">
+            <header class="header">
+                <h2>Active Distribution Points</h2>
+                <p>View and manage registered stations in the network.</p>
+            </header>
+            <div id="pointsList" class="points-grid">
+                <div class="loading-state">
+                    <span class="loader"></span>
+                    <p>Loading distribution points...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
